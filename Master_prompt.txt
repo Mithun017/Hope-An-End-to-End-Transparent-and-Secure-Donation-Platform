@@ -1,0 +1,364 @@
+Master prompt
+
+This project is a cloud-native NGO Donation Portal designed to enable NGOs to create and manage fundraising campaigns while allowing donors to contribute securely through online payments. The platform will be built using a React frontend for an interactive user experience and a FastAPI backend to handle authentication, campaign management, and payment processing. Donations will be processed via Razorpay with secure webhook verification, stored in a PostgreSQL database (RDS), and associated media will be managed using AWS S3. The backend will be containerized using Docker and deployed on AWS ECS with infrastructure provisioned through Terraform, while AWS SES will handle email notifications and CloudWatch will monitor system performance. The system will also include real-time donation progress tracking, automated receipt generation, and a scalable architecture to ensure reliability, security, and maintainability.
+
+---
+
+# 🧠 PROJECT TITLE
+
+Hope – An End-to-End Transparent and Secure Donation Platform
+
+---
+
+# 🎯 OBJECTIVE
+
+Build a scalable, secure, cloud-hosted platform where:
+
+* NGOs can create fundraising campaigns
+* Donors can contribute via secure online payments
+* The system tracks donations, generates receipts, and sends notifications
+
+---
+
+# 🏗️ TECH STACK (MANDATORY)
+
+Frontend:
+
+* React (Vite)
+* Normal CSS (no Tailwind unless optional)
+* Axios for API calls
+
+Backend:
+
+* Python FastAPI
+* SQLAlchemy ORM
+* Pydantic validation
+* JWT Authentication
+
+Database:
+
+* PostgreSQL (Amazon RDS compatible)
+
+Cloud & DevOps:
+
+* AWS (S3, SES, ECS, CloudWatch)
+* Docker
+* Terraform (Infrastructure as Code)
+
+Payments:
+
+* Razorpay (preferred)
+
+---
+
+# 📁 PROJECT STRUCTURE (STRICTLY FOLLOW)
+
+root/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   │   ├── Home.jsx
+│   │   │   ├── CampaignDetail.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   ├── services/api.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   │   ├── auth.py
+│   │   │   ├── campaign.py
+│   │   │   ├── donation.py
+│   │   │   └── payment.py
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   │   ├── payment_service.py
+│   │   │   ├── email_service.py
+│   │   │   └── receipt_service.py
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   └── security.py
+│   │   └── db/
+│   │       ├── session.py
+│   │       └── base.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── infra/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   ├── provider.tf
+│   └── modules/
+│       ├── vpc/
+│       │   ├── main.tf
+│       │   ├── variables.tf
+│       │   └── outputs.tf
+│       ├── ecs/
+│       ├── rds/
+│       ├── s3/
+│       ├── alb/
+│       └── iam/
+│
+├── scripts/
+│   └── run_project.bat
+│
+└── README.md
+
+---
+
+# 🔐 FEATURES (IMPLEMENT ALL)
+
+## 1. Authentication
+
+* User registration (NGO / Donor)
+* JWT login system
+* Password hashing
+
+## 2. Campaign Management
+
+* NGO can create, update, delete campaigns
+* Upload images to S3 (use presigned URLs)
+
+## 3. Donation System
+
+* Donor can donate to campaigns
+* Create Razorpay order from backend
+* Handle webhook for payment verification
+* Prevent duplicate transactions (idempotency)
+
+## 4. Progress Tracking
+
+* Show real-time donation progress
+* Progress bar in frontend
+
+## 5. Receipt Generation
+
+* Generate PDF receipt after donation
+* Store in S3
+* Include transaction details
+
+## 6. Email Notifications
+
+* Send donation confirmation via AWS SES
+
+## 7. Cloud Integration
+
+* RDS for database
+* S3 for file storage
+* ECS for backend deployment
+* CloudWatch for logging
+
+---
+
+# 💳 PAYMENT FLOW (CRITICAL)
+
+* Backend creates order via Razorpay
+* Frontend opens Razorpay checkout
+* Razorpay sends webhook to backend
+* Backend verifies signature
+* Store donation only after verification
+
+---
+
+# 🐳 DOCKER REQUIREMENTS
+
+* Dockerize FastAPI backend
+* Use Python 3.11
+* Expose port 8000
+
+---
+
+# ☁️ TERRAFORM REQUIREMENTS
+
+Create infrastructure for:
+
+* ECS Fargate
+* RDS PostgreSQL
+* S3 bucket
+* ALB
+* IAM roles
+
+---
+
+# ☁️ TERRAFORM IMPLEMENTATION (DETAILED - MANDATORY)
+
+Structure Terraform code using modular approach:
+
+infra/
+├── main.tf
+├── variables.tf
+├── outputs.tf
+├── provider.tf
+└── modules/
+    ├── vpc/
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    ├── ecs/
+    ├── rds/
+    ├── s3/
+    ├── alb/
+    └── iam/
+
+Requirements:
+
+1. VPC Setup:
+
+   * Public & private subnets
+   * Internet Gateway + NAT Gateway
+
+2. ECS:
+
+   * Cluster + Fargate service
+   * Task definition (Docker)
+   * Auto scaling
+
+3. RDS:
+
+   * PostgreSQL
+   * Private subnet
+   * Security groups
+
+4. S3:
+
+   * Store images + receipts
+   * IAM policies
+
+5. ALB:
+
+   * Load balancer
+   * Target group
+   * HTTPS listener
+
+6. IAM:
+
+   * Roles for ECS
+   * Permissions for S3, SES, CloudWatch
+
+7. Outputs:
+
+   * Backend URL
+   * S3 bucket
+   * RDS endpoint
+
+Ensure:
+
+* No hardcoding
+* Use variables
+* Follow best practices
+
+---
+
+# 📊 DATABASE TABLES
+
+Users:
+
+* id, name, email, password_hash, role
+
+Campaigns:
+
+* id, title, description, goal_amount, raised_amount, ngo_id
+
+Donations:
+
+* id, user_id, campaign_id, amount, payment_id, status
+
+---
+
+# 📄 README.md (MANDATORY)
+
+Include:
+
+1. Overview
+2. Features
+3. Tech stack
+4. Architecture
+5. Setup instructions
+6. Run steps
+7. Docker usage
+8. Terraform deployment
+9. API endpoints
+10. Payment setup
+11. Folder structure
+
+---
+
+# ⚡ ONE-CLICK RUN (.bat FILE)
+
+Create:
+
+scripts/run_project.bat
+
+```bat
+@echo off
+echo Starting Terraform setup...
+
+cd infra
+terraform init
+terraform apply -auto-approve
+
+echo Infrastructure ready...
+
+echo Starting Backend...
+cd ../backend
+start cmd /k "uvicorn app.main:app --reload"
+
+echo Starting Frontend...
+cd ../frontend
+start cmd /k "npm run dev"
+
+echo Opening browser...
+start http://localhost:5173
+
+pause
+```
+
+Ensure:
+
+* Terraform installed
+* AWS configured
+* Node + Python installed
+
+---
+
+# 🔒 SECURITY REQUIREMENTS
+
+* JWT authentication
+* Input validation
+* No hardcoded secrets
+* Use env variables
+
+---
+
+# 🧪 CODE QUALITY
+
+* Modular structure
+* Clean architecture
+* Error handling
+* Logging enabled
+
+---
+
+# 🎯 FINAL OUTPUT EXPECTATION
+
+Generate:
+
+* Full frontend + backend
+* Docker setup
+* Terraform infra
+* README
+* .bat script
+
+Ensure everything is connected and runnable.
+
+---
